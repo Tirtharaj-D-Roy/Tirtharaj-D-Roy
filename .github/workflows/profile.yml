@@ -1,0 +1,41 @@
+name: Update profile
+
+on:
+  issues:
+    types: [opened]
+  schedule:
+    - cron: "17 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: profile
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'net:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update.py
+      - name: Save the new picture
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md net assets
+          git diff --cached --quiet || git commit -m "Redraw profile"
+          git push
+      - name: Answer and close the issues
+        run: |
+          jq -c '.[]' .replies.json | while read -r r; do
+            number=$(jq -r .number <<< "$r")
+            jq -r .body <<< "$r" | gh issue comment "$number" --body-file -
+            gh issue close "$number" < /dev/null
+          done
