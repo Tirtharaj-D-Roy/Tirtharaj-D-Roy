@@ -74,7 +74,7 @@ Pick a mood, get something to watch. A web app for film and TV suggestions, chec
 
 ## My year as a seismograph
 
-<!--activity--><p><img src="assets/activity-2026-12-25.svg" width="100%" alt="70 contributions in the past year, drawn as a seismograph trace"></p><!--/activity-->
+<!--activity--><p><img src="assets/activity-2026-12-26.svg" width="100%" alt="71 contributions in the past year, drawn as a seismograph trace"></p><!--/activity-->
 
 Every jolt is a day with GitHub contributions, sized by how many. The station redraws itself each night.
 
